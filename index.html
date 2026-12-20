@@ -30,16 +30,17 @@ canvas{display:block;position:absolute;left:0;top:0}
 #perf{left:12px;bottom:12px;padding:4px 8px;color:#6d849f;font-size:10px}
 #hint{position:absolute;left:50%;bottom:16px;margin-left:-280px;width:560px;text-align:center;color:#7d93ae;font-size:11px;pointer-events:none;line-height:1.7}
 #hint b{color:#b4c6dc;font-weight:700}
-#bar{position:absolute;left:12px;top:148px}
+#bar{position:absolute;left:12px;top:166px}
 .btn{display:inline-block;border:1px solid #3a5172;background:#20334f;color:#dce7f3;padding:6px 11px;margin:0 5px 5px 0;border-radius:6px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:700}
 .btn:hover{background:#2b4367}
 .btn.on{background:#8bd450;border-color:#8bd450;color:#10261a}
 .btn.primary{background:#ffc94d;color:#2b1e05;border-color:#ffc94d;font-size:14px;padding:10px 24px;border-radius:8px}
 #overlay{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(8,14,25,.86);text-align:center;z-index:10}
-#ovBox{position:absolute;left:50%;top:50%;width:330px;margin:-184px 0 0 -165px;padding:24px 22px;background:#182740;border:1px solid #2c4060;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#ovBox{position:absolute;left:50%;top:50%;width:330px;margin:0 0 0 -165px;padding:20px 20px;background:#182740;border:1px solid #2c4060;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4);
+  -webkit-transform:translateY(-50%);transform:translateY(-50%);max-height:96%;overflow:auto}
 #ovTitle{font-size:28px;color:#f4f8fd;font-weight:700;letter-spacing:1px}
-#ovSub{color:#ffc94d;font-size:12px;font-weight:700;margin:6px 0 16px}
-#ovText{color:#b4c6dc;font-size:12px;line-height:1.95;margin-bottom:20px}
+#ovSub{color:#ffc94d;font-size:12px;font-weight:700;margin:4px 0 10px}
+#ovText{color:#b4c6dc;font-size:12px;line-height:1.75;margin-bottom:12px}
 #ovText em{color:#ffc94d;font-style:normal;font-size:16px;font-weight:700}
 #ovBtn{cursor:pointer}
 #ovTutorBtn{margin-top:2px}
@@ -99,7 +100,7 @@ body.touch #bar{left:auto;right:8px;top:auto;bottom:124px;text-align:right}
 body.touch .btn{font-size:10px;padding:5px 8px;margin:0 0 4px 5px}
 body.touch #hint{display:none}
 body.touch #notice{top:52px;margin-left:-110px;width:220px;font-size:11px}
-body.touch #ovBox{width:290px;margin:-177px 0 0 -145px}
+body.touch #ovBox{width:290px;margin:0 0 0 -145px}
 body.touch #ovTitle{font-size:24px;letter-spacing:4px}
 body.touch #ovText{font-size:12px;line-height:1.9}
 body.touch #ovBtn{font-size:14px;padding:10px 24px}
@@ -135,6 +136,7 @@ body.touch #tText{font-size:12px;line-height:1.75}
 body.touch #tBtns .btn{font-size:10px;padding:6px 9px;margin:0 2px}
 @media (max-height:560px){
   #ovBox,#tCard{top:10px;bottom:auto;margin:0 0 0 -165px;padding:10px 16px}
+  #ovBox{-webkit-transform:none;transform:none}
   body.touch #ovBox,body.touch #tCard{margin:0 0 0 -145px}
   #ovTitle,body.touch #ovTitle{font-size:20px}
   #ovSub{margin:3px 0 6px;font-size:11px}
@@ -149,11 +151,19 @@ body.touch #tBtns .btn{font-size:10px;padding:6px 9px;margin:0 2px}
 
 /* ===== 开始菜单：昵称 + 排行榜入口 ===== */
 #ovBox{max-height:96%;overflow:auto}
-#nickRow{margin:2px 0 12px;color:#93a9c4;font-size:11px}
+#nickRow{margin:2px 0 8px;color:#93a9c4;font-size:11px}
 #nickIn{width:148px;padding:7px 9px;margin-left:7px;border:1px solid #3a5172;border-radius:6px;background:#0f1c30;color:#f4f8fd;font-family:inherit;font-size:13px;font-weight:700;text-align:center}
 #nickIn:focus{outline:none;border-color:#ffc94d}
-#ovMenu{margin-top:10px}
+#ovMenu{margin-top:8px}
 #ovMenu .btn{margin:0 3px}
+/* 难度三档：与「难度」标签同一行，选中态按难度色，不抢主按钮也不撑高菜单 */
+#diffRow{margin:0 0 6px;color:#93a9c4;font-size:11px;line-height:1.4}
+#diffRow .dBtns{display:inline-block;margin-left:6px;vertical-align:middle}
+.dBtn{display:inline-block;width:70px;margin:0 2px;padding:5px 0;border:1px solid #3a5172;border-radius:6px;background:#20334f;color:#dce7f3;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700}
+.dBtn:hover{background:#2b4367}
+.dBtn small{display:none}
+.dBtn.on{color:#10261a;border-color:transparent}
+#diffTip{color:#8fa8bd;font-size:10px;margin:0 0 8px;min-height:13px}
 #ovStatus{margin-top:9px;color:#8bd450;font-size:11px;min-height:15px}
 #ovStatus.err{color:#ff9b7a}
 body.touch #nickIn{width:130px;font-size:12px;padding:5px 7px}
@@ -161,6 +171,9 @@ body.touch #nickIn{width:130px;font-size:12px;padding:5px 7px}
   #nickRow{margin:0 0 6px;font-size:10px}
   #nickIn{padding:3px 7px;font-size:12px}
   #ovMenu{margin-top:6px}
+  #diffRow{margin:0 0 4px;font-size:10px}
+  .dBtn{padding:3px 0;font-size:10px;width:64px}
+  #diffTip{margin:0 0 4px;min-height:11px;font-size:9px}
   #ovStatus{margin-top:4px;min-height:12px;font-size:10px}
   #ovBox{max-height:calc(100% - 20px)}
 }
@@ -181,6 +194,7 @@ body.touch #nickIn{width:130px;font-size:12px;padding:5px 7px}
 .bRow b{flex:1;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .bRow u{width:56px;text-align:right;text-decoration:none;color:#ffc94d;font-weight:700}
 .bRow s{width:44px;text-align:right;text-decoration:none;color:#93a9c4;font-size:11px}
+.bDiff{display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;font-size:9px;font-weight:700;color:#10261a;vertical-align:1px}
 #boardState{color:#93a9c4;font-size:11px;margin-top:10px;min-height:16px;line-height:1.6}
 #boardState.err{color:#ff9b7a}
 body.touch #boardBox{width:310px;margin:-205px 0 0 -155px;padding:14px 12px 12px}
@@ -203,6 +217,7 @@ body.touch #boardList{max-height:240px}
     <div class="row">击杀 <b id="vKill">0</b></div>
     <div class="row">最高 <b class="gold" id="vBest">0</b></div>
     <div class="row">段位 <b class="rk" id="vRank">小蛇</b></div>
+    <div class="row">难度 <b class="rk" id="vDiff">标准</b></div>
   </div>
 
   <div class="panel" id="rank"><div class="t">排 行 榜</div><div id="rankList"></div><div id="myRank"></div></div>
@@ -238,10 +253,18 @@ body.touch #boardList{max-height:240px}
       <div id="ovTitle">贪吃蛇大作战</div>
       <div id="ovSub">多人对战</div>
       <div id="nickRow">昵称 <input id="nickIn" maxlength="12" placeholder="给自己起个名" autocomplete="off"></div>
+      <div id="diffRow">难度
+        <div class="dBtns">
+          <button class="dBtn" data-diff="0">轻松<small>好上手</small></button>
+          <button class="dBtn" data-diff="1">标准<small>原节奏</small></button>
+          <button class="dBtn" data-diff="2">硬核<small>更凶</small></button>
+        </div>
+      </div>
+      <div id="diffTip"></div>
       <div id="ovText">
         <span id="ovTip">鼠标控制方向，空格 / Shift / 按住左键加速</span><br>
         吃能量点长大，别撞边界也别撞别人<br>
-        让对手撞上你的身体，就能收下它的能量<br><br>
+        让对手撞上你的身体，就能收下它的能量<br>
         最长纪录：<em id="ovBest">0</em>
       </div>
       <button class="btn primary" id="ovBtn">开始游戏</button>
@@ -365,6 +388,28 @@ var QUESTS=[{id:'eat',need:14,label:'吃 14 个能量'},
             {id:'kill',need:1,label:'击败 1 条蛇'},
             {id:'len',need:300,label:'长度到 300'},
             {id:'big',need:8,label:'吃 8 个大能量'}];
+
+/* ==================== 难度等级 ====================
+   只改参数，不改规则；所有值在开局/切档时读一次，逐帧零额外开销。
+   bots/botsLow 受省电画质二次限制，硬核档也不会拖垮 Win7 低配。 */
+var DIFFS=[
+ {id:'easy',  n:'轻松',c:'#8bd450',tip:'对手少、转得慢，能量更多，出生护盾 3 秒',
+  bots:5, botsLow:3, food:1.25, botTurn:.75, aiTick:[230,420], aiBoost:.16,
+  shield:3000, botLen:[130,380], powerSpawn:7000, powerMax:8, questBonus:80, boostCost:2},
+ {id:'normal',n:'标准',c:'#ffc94d',tip:'原本的平衡节奏，9 条对手、1.8 秒护盾',
+  bots:9, botsLow:5, food:1,    botTurn:1,   aiTick:[170,330], aiBoost:.30,
+  shield:1800, botLen:[150,520], powerSpawn:8500, powerMax:7, questBonus:60, boostCost:3},
+ {id:'hard',  n:'硬核',c:'#ff7a59',tip:'12 条更凶的对手、能量稀少、护盾只有 0.9 秒',
+  bots:12,botsLow:6, food:.78,  botTurn:1.4, aiTick:[110,240], aiBoost:.48,
+  shield:900,  botLen:[200,680], powerSpawn:10500,powerMax:5, questBonus:45, boostCost:4}
+];
+var DIFF_KEY='snake_io_difficulty_v1';
+var diffIdx=1, DIFF=DIFFS[1];
+try{ var _d=parseInt(localStorage.getItem(DIFF_KEY),10); if(_d===0||_d===1||_d===2) diffIdx=_d; }catch(e){}
+DIFF=DIFFS[diffIdx];
+function foodTarget(){ return Math.min(MAX_FOOD,Math.round((quality==='high'?BASE_FOOD:FOOD_LOW)*DIFF.food)); }
+function botCount(){ return quality==='high'?DIFF.bots:DIFF.botsLow; }
+function powerMax(){ return Math.min(quality==='high'?DIFF.powerMax:3,DIFF.powerMax); }
 
 /* ==================== 状态 ==================== */
 var vw=800, vh=600, camX=0, camY=0;
@@ -550,12 +595,12 @@ function newSnake(isBot, idx){
   var s={
     x:sp.x, y:sp.y,
     angle:a, target:a, speed:BASE_SPEED, boosting:false,
-    len:isBot?rnd(150,520):150, kills:0, alive:true, isBot:isBot,
+    len:isBot?rnd(DIFF.botLen[0],DIFF.botLen[1]):150, kills:0, alive:true, isBot:isBot,
     colorIdx:isBot?(idx%HUES.length):0,
     name:isBot?pickName():'我',
     px:new Array(PATH_CAP*2), pHead:0, pCount:0, acc:0,
     nodes:[], nCount:0, boostTick:0, aiTick:0, aiTarget:a, aiBoost:0,
-    respawn:0, phase:rnd(0,PI2), tailX:0, tailY:0, shield:1800,
+    respawn:0, phase:rnd(0,PI2), tailX:0, tailY:0, shield:DIFF.shield,
     buff:{id:null,until:0}
   };
   if(!isBot){ s.colorIdx=9; s.x=WCX; s.y=WCY; s.angle=0; s.target=0; }
@@ -603,7 +648,7 @@ function sampleNodes(s){
 
 function turnRate(s){
   var w=1-Math.min(.08,s.len/20000);       // 只留极轻微的重量感，长蛇不再变钝
-  return (s.isBot?BOT_TURN:TURN)*w;
+  return (s.isBot?BOT_TURN*DIFF.botTurn:TURN)*w;
 }
 function moveSnake(s,dt){
   var da=angDiff(s.angle,s.target);
@@ -626,7 +671,7 @@ function moveSnake(s,dt){
     s.boostTick+=dt;
     if(s.boostTick>=300){
       s.boostTick-=300;
-      if(!fury){ s.len=Math.max(70,s.len-3); dropFood(s.tailX,s.tailY,2,s.colorIdx); }
+      if(!fury){ s.len=Math.max(70,s.len-(s===player?DIFF.boostCost:3)); dropFood(s.tailX,s.tailY,2,s.colorIdx); }
     }
   } else s.boostTick=0;
 }
@@ -683,7 +728,7 @@ function dropFood(x,y,v,c){
   return f;
 }
 function refillFood(){
-  var target=quality==='high'?BASE_FOOD:FOOD_LOW, i;
+  var target=foodTarget(), i;
   var need=target-activeFood;
   if(need>0) for(i=0;i<need;i++) spawnFoodObj();
   else if(need<-40){
@@ -731,7 +776,7 @@ function clearSpot(x,y,pad){
   return !blocked;
 }
 function spawnPower(){
-  if(powers.length>=(quality==='high'?POWER_MAX:3)) return null;
+  if(powers.length>=powerMax()) return null;
   var p=powerPool.pop()||{}, x=0, y=0, a, d, t;
   for(t=0;t<6;t++){
     a=rnd(0,PI2); d=Math.sqrt(Math.random())*(R-180);
@@ -790,9 +835,9 @@ function questAdd(id,n){
   quest.cur+=n;
   if(quest.cur>=quest.need){
     quest.cur=quest.need; quest.done=true; questNext=now+4500;
-    player.len+=60;
-    addFloat(player.x,player.y-30,'目标完成 +60','#8bd450',true);
-    toast('目标完成　长度 +60');
+    player.len+=DIFF.questBonus;
+    addFloat(player.x,player.y-30,'目标完成 +'+DIFF.questBonus,'#8bd450',true);
+    toast('目标完成　长度 +'+DIFF.questBonus);
   }
   updateQuest();
 }
@@ -956,7 +1001,7 @@ function respawnBots(){
       safeSpawn(sp,340);
       s.x=sp.x; s.y=sp.y;
       s.angle=rnd(0,PI2); s.target=s.angle; s.aiTarget=s.angle;
-      s.len=rnd(160,560); s.kills=0; s.alive=true; s.acc=0; s.shield=now+1800;
+      s.len=rnd(DIFF.botLen[0],DIFF.botLen[1]); s.kills=0; s.alive=true; s.acc=0; s.shield=now+DIFF.shield;
       s.buff.id=null; s.buff.until=0;
       s.pHead=0; s.pCount=1; s.px[0]=s.x; s.px[1]=s.y;
       var ux=Math.cos(s.angle),uy=Math.sin(s.angle),k;
@@ -1030,14 +1075,14 @@ function botThink(s,oi){
   }
   s.aiTarget=ang;
   var far=Math.sqrt(bestD);
-  s.aiBoost=danger?0:(s.len>260&&far>180&&rnd(0,1)<0.30?1100:(rnd(0,1)<0.10?700:0));
+  s.aiBoost=danger?0:(s.len>260&&far>180&&rnd(0,1)<DIFF.aiBoost?1100:(rnd(0,1)<DIFF.aiBoost/3?700:0));
 }
 function updateBots(dt){
   var i,s;
   for(i=0;i<snakes.length;i++){
     s=snakes[i]; if(!s.alive||!s.isBot) continue;
     s.aiTick-=dt;
-    if(s.aiTick<=0){ s.aiTick=rnd(170,330); botThink(s,i); }
+    if(s.aiTick<=0){ s.aiTick=rnd(DIFF.aiTick[0],DIFF.aiTick[1]); botThink(s,i); }
     s.target=s.aiTarget;
     if(s.aiBoost>0){ s.aiBoost-=dt; s.boosting=s.len>150; }
     else s.boosting=false;
@@ -1196,7 +1241,7 @@ function update(dt){
     moveSnake(s,dt);
   }
   powerTs-=dt;
-  if(powerTs<=0){ powerTs=POWER_SPAWN; spawnPower(); }
+  if(powerTs<=0){ powerTs=DIFF.powerSpawn; spawnPower(); }
   if(powers.length){
     for(i=0;i<snakes.length;i++){ s=snakes[i]; if(s.alive) pickPowers(s); }
   }
@@ -1311,7 +1356,7 @@ function drawSnake(s,ts){
   blit(sprites.head[s.colorIdx],0,0,hr);
   ctx.restore();
   if(now<s.shield){
-    var st=(s.shield-now)/1800;          // 剩余护盾比例
+    var st=clamp((s.shield-now)/DIFF.shield,0,1);   // 剩余护盾比例（道具可超过出生护盾时长）
     var flash=st<0.28?(0.60+0.40*Math.sin(ts/70)):1;
     ctx.strokeStyle='rgba(255,255,255,'+(0.20+0.32*st)*flash+')';
     ctx.lineWidth=st<0.28?2.6:2;
@@ -1467,7 +1512,7 @@ function resize(){
 function resetWorld(){
   var i,f,a,d;
   snakes=[]; foods=[]; freeFood=[]; parts=[]; partPool=[], floats=[]; floatPool=[];
-  powers=[]; powerPool=[]; powerTs=POWER_SPAWN;
+  powers=[]; powerPool=[]; powerTs=DIFF.powerSpawn;
   usedCells=[]; nodeUsed=0;
   kills=0; now=0; lastDeathReason='';
   combo=0; comboTs=0; rankMe=99; rankIdx=0; boostFx=0; eatFxTs=0; newRecord=false;
@@ -1480,10 +1525,10 @@ function resetWorld(){
   initGrids();
   player=newSnake(false,0);
   snakes.push(player);
-  var n=quality==='high'?BOT_N:BOT_LOW;
+  var n=botCount();
   for(i=0;i<n;i++) snakes.push(newSnake(true,i+1));
   buildNodeGrid();                        // 先建节点网格，食物生成才能避开蛇身
-  var target=quality==='high'?BASE_FOOD:FOOD_LOW;
+  var target=foodTarget();
   for(i=0;i<target;i++) spawnFoodObj();
   camX=player.x-vw/2; camY=player.y-vh/2;
   buildNodeGrid();
@@ -1499,6 +1544,7 @@ function resetWorld(){
 function startGame(){
   if(state==='running') return;
   saveNick(); submittedKey=''; setOvStatus('');
+  runDiffIdx=diffIdx; DIFF=DIFFS[runDiffIdx];
   state='running'; paused=false; overlay.style.display='none'; touchUI.className='';
   txt(pBtn,'暂停'); boostMouse=false; boostKey=false; syncBoost(); showBoostFlag(false); mouseOn=false; keyAngle=null;
   inputMode=touchMode?'joy':'mouse';
@@ -1519,7 +1565,8 @@ function gameOver(){
     (newRecord?'<span style="color:#ffc94d">新纪录</span><br>':'')+
     '本局长度 <em>'+Math.floor(player.len)+'</em>　击杀 <em>'+kills+'</em><br>'+
     '存活 <em>'+tm+'</em>　最佳名次 <em>'+(rankMe>90?'-':rankMe)+'</em>　段位 <em>'+RANKS[rankOf(player.len)].n+'</em><br>'+
-    '最长纪录 '+best+'<br><br>点「再来一局」重开，或看全服排行榜'+(touchMode?'<br>左手摇杆 · 右手加速':'');
+    '难度 <em style="color:'+DIFFS[runDiffIdx].c+'">'+DIFFS[runDiffIdx].n+'</em>　最长纪录 '+best+
+    '<br><br>点「再来一局」重开，或看全服排行榜'+(touchMode?'<br>左手摇杆 · 右手加速':'');
   txt(ovBtn,'再来一局');
   txt(ovBest,String(best));
   overlay.style.display='block';
@@ -1553,12 +1600,12 @@ function setQuality(q,auto){
   var i,s;
   if(quality==='low'){
     parts.length=0; floats.length=0; boostFx=0;
-    while(powers.length>3) powerPool.push(powers.pop());
+    while(powers.length>powerMax()) powerPool.push(powers.pop());
     if(toastEl) toastEl.style.display='none';
-    while(snakes.length>BOT_LOW+1) snakes.pop();
+    while(snakes.length>botCount()+1) snakes.pop();
   } else {
-    var need=BOT_N+1-snakes.length;
-    for(i=0;i<need;i++){ s=newSnake(true,snakes.length); s.shield=now+1800; snakes.push(s); }
+    var need=botCount()+1-snakes.length;
+    for(i=0;i<need;i++){ s=newSnake(true,snakes.length); s.shield=now+DIFF.shield; snakes.push(s); }
   }
   refillFood();
 }
@@ -1647,7 +1694,7 @@ var TUT_STEPS=[
   },
   {
     title:'界面说明',
-    text:'<b>左上</b>：长度、击杀、纪录和段位；下面两行是<b>当前道具</b>和<b>目标</b>。<br><b>右上</b>：实时排行榜；<b>小地图</b>白圈是你，白框是当前视野。<br>吃能量会飘数字，击杀和升段有提示。<br><b>画质</b>：老机器可切「省电」，对手和能量点会少一些。',
+    text:'<b>左上</b>：长度、击杀、纪录、段位和<b>难度</b>；下面两行是<b>当前道具</b>和<b>目标</b>。<br><b>右上</b>：实时排行榜；<b>小地图</b>白圈是你，白框是当前视野。<br>开始菜单能选<b>轻松 / 标准 / 硬核</b>，决定对手数量、能量多少和出生护盾。<br>吃能量会飘数字，击杀和升段有提示；<b>画质</b>可切「省电」，老机器更稳。',
     spot:function(){ return vh<560?null:spotBox($('rank'),6,0); },
     finger:null
   },
@@ -1747,7 +1794,30 @@ function tutNext(){
 }
 function tutPrev(){ if(tutStep>0){ tutStep--; showTutStep(); } }
 
-/* ==================== 后端排行榜（GitHub Pages 静态页 → Cloudflare Worker） ==================== */
+/* ==================== 难度切换 ==================== */
+var runDiffIdx=diffIdx;                    // 本局实际用的难度，结算/提交都按它算
+var diffRow=$('diffRow'), diffTip=$('diffTip'), vDiff=$('vDiff');
+function renderDiff(){
+  var btns=diffRow.getElementsByTagName('button'), i,b;
+  for(i=0;i<btns.length;i++){
+    b=btns[i];
+    b.className='dBtn'+(i===diffIdx?' on':'');
+    b.style.backgroundColor=(i===diffIdx)?DIFFS[i].c:'';
+    b.style.borderColor=(i===diffIdx)?DIFFS[i].c:'';
+  }
+  txt(diffTip,DIFF.tip);
+  txt(vDiff,DIFF.n); vDiff.style.color=DIFF.c;
+}
+function setDiff(i){
+  if(i<0||i>2||i===diffIdx) return;
+  diffIdx=i; DIFF=DIFFS[i];
+  try{ localStorage.setItem(DIFF_KEY,String(i)); }catch(e){}
+  renderDiff();
+  if(state==='ready') resetWorld();       // 开场菜单背后同步换成新难度
+  if(state==='over') setOvStatus('已切换「'+DIFF.n+'」，点再来一局生效');
+}
+
+/* ==================== 后端排行榜（同源 Pages /api/*） ==================== */
 function cleanNick(s){
   s=String(s||'').replace(/[\x00-\x1f\x7f<>"'&]/g,'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
   return s.slice(0,12);
@@ -1787,11 +1857,11 @@ function apiReq(method,path,data,cb){
 function submitScore(){
   if(!BOARD_API&&!SAME_ORIGIN) return;
   var score=Math.floor(player.len), sec=Math.floor(now/1000);
-  var key=score+'|'+kills+'|'+sec+'|'+myNick;
+  var key=score+'|'+kills+'|'+sec+'|'+myNick+'|'+runDiffIdx;
   if(key===submittedKey) return;
   submittedKey=key;
   setOvStatus('成绩上传中…');
-  apiReq('POST','/api/score',{name:myNick,score:score,kills:kills,time:sec},function(r,err){
+  apiReq('POST','/api/score',{name:myNick,score:score,kills:kills,time:sec,d:runDiffIdx},function(r,err){
     if(err){ setOvStatus('成绩没传上去，单机照常玩','err'); submittedKey=''; return; }
     if(r&&r.ok){
       setOvStatus(r.rank?('已上榜 · 第 '+r.rank+' 名'):'成绩已记录');
@@ -1808,10 +1878,16 @@ function renderBoard(list,msg,err){
       row=document.createElement('div');
       row.className='bRow'+(String(r.n).toLowerCase()===myNick.toLowerCase()?' me':'');
       e=document.createElement('i'); txt(e,String(i+1)); row.appendChild(e);
-      e=document.createElement('b'); txt(e,String(r.n)); row.appendChild(e);
+      e=document.createElement('b'); txt(e,String(r.n));
+      if(r.d===0||r.d===2){
+        var tag=document.createElement('span');
+        tag.className='bDiff'; tag.style.backgroundColor=DIFFS[r.d].c;
+        txt(tag,r.d===0?'轻松':'硬核'); e.appendChild(tag);
+      }
+      row.appendChild(e);
       e=document.createElement('u'); txt(e,String(Math.floor(r.s))); row.appendChild(e);
       e=document.createElement('s'); txt(e,String(r.k||0)+'杀'); row.appendChild(e);
-      row.title='存活 '+Math.floor(r.t||0)+' 秒';
+      row.title='存活 '+Math.floor(r.t||0)+' 秒 · 难度 '+(DIFFS[r.d]?DIFFS[r.d].n:'标准');
       boardList.appendChild(row);
     }
   } else if(!msg){
@@ -1846,6 +1922,11 @@ boardClose.onclick=closeBoard;
 on(boardPanel,'click',function(e){ if(e&&e.target===boardPanel) closeBoard(); });
 on(nickIn,'change',saveNick);
 on(nickIn,'blur',saveNick);
+(function(){
+  var bs=diffRow.getElementsByTagName('button'), i;
+  for(i=0;i<bs.length;i++) (function(k){ on(bs[k],'click',function(){ setDiff(k); }); })(i);
+})();
+renderDiff();
 try{ myNick=cleanNick(localStorage.getItem(NICK_KEY))||''; }catch(e){}
 nickIn.value=myNick||'我'; myNick=getNick();
 tBtn.onclick=function(){ startTutorial(); };
@@ -1883,7 +1964,7 @@ window.__IO__={
   },
   update:update,step:function(n){ var i; for(i=0;i<(n||1);i++) update(STEP); },
   start:startGame,kill:function(){ killSnake(player,null,'测试'); },
-  setQuality:setQuality,foodNear:nearFood,nodeNear:nearNodes,
+  setQuality:setQuality,foodNear:nearFood,nodeNear:nearNodes,placeFood:foodPlace,
   setTarget:function(a){ player.target=a; inputMode='key'; keyAngle=a; },
   setBoost:function(v){ boostKey=!!v; showBoostFlag(syncBoost()); },
   getSnakes:function(){ return snakes; },
@@ -1913,6 +1994,12 @@ window.__IO__={
     rankIdx:rankIdx, rankMe:rankMe, boostFx:boostFx, newRecord:newRecord,
     toast:toastEl?toastEl.style.display:'', toastText:toastEl?toastEl.textContent:'',
     rankHud:vRank.textContent, turnRate:turnRate(player) }; },
+  difficulty:function(){ return { idx:diffIdx, run:runDiffIdx, id:DIFF.id, name:DIFF.n,
+    bots:botCount(), food:foodTarget(), powerMax:powerMax(), shield:DIFF.shield,
+    botTurn:DIFF.botTurn, aiTick:DIFF.aiTick, aiBoost:DIFF.aiBoost,
+    questBonus:DIFF.questBonus, boostCost:DIFF.boostCost,
+    labels:[vDiff.textContent,diffTip.textContent], on:document.querySelectorAll('.dBtn.on').length }; },
+  setDiff:setDiff,
   board:function(){ return { api:BOARD_API, same:SAME_ORIGIN, nick:myNick, input:nickIn.value, open:boardOpen,
     panel:boardPanel.style.display, rows:boardList.childNodes.length,
     status:ovStatus.textContent, boardState:boardState.textContent,
